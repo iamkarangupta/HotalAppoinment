@@ -1,0 +1,17 @@
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\BAL.deps.json
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\BAL.runtimeconfig.json
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\BAL.dll
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\BAL.pdb
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\DAL.dll
+D:\work\WebApiDemo\BAL\bin\Debug\net8.0\DAL.pdb
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.csproj.AssemblyReference.cache
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.AssemblyInfoInputs.cache
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.AssemblyInfo.cs
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.csproj.CoreCompileInputs.cache
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.csproj.Up2Date
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.dll
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\refint\BAL.dll
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.pdb
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\BAL.genruntimeconfig.cache
+D:\work\WebApiDemo\BAL\obj\Debug\net8.0\ref\BAL.dll

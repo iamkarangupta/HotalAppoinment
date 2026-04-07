@@ -1,0 +1,137 @@
+﻿using DAL.Context;
+using DAL.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DAL.Repositories
+{
+    public interface IUserRepository : IRepository<User>
+    {
+        Task<User?> GetByEmailAsync(string email);
+        Task<bool> EmailExistsAsync(string email);
+    }
+
+    public class UserRepository : Repository<User>, IUserRepository
+    {
+        public UserRepository(AppDbContext context) : base(context) { }
+
+        public async Task<User?> GetByEmailAsync(string email)
+            => await _dbSet.FirstOrDefaultAsync(u => u.Email == email);
+
+        public async Task<bool> EmailExistsAsync(string email)
+            => await _dbSet.AnyAsync(u => u.Email == email);
+    }
+
+    // ─── Doctor Repository ───────────────────────────────────────────────────────
+    public interface IDoctorRepository : IRepository<Doctor>
+    {
+        Task<IEnumerable<Doctor>> GetApprovedDoctorsAsync();
+        Task<Doctor?> GetWithUserAsync(int doctorId);
+        Task<IEnumerable<Doctor>> GetBySpecializationAsync(string specialization);
+    }
+
+    public class DoctorRepository : Repository<Doctor>, IDoctorRepository
+    {
+        public DoctorRepository(AppDbContext context) : base(context) { }
+
+        public async Task<IEnumerable<Doctor>> GetApprovedDoctorsAsync()
+            => await _dbSet.Include(d => d.User).Where(d => d.IsApproved).ToListAsync();
+
+        public async Task<Doctor?> GetWithUserAsync(int doctorId)
+            => await _dbSet.Include(d => d.User).FirstOrDefaultAsync(d => d.DoctorId == doctorId);
+
+        public async Task<IEnumerable<Doctor>> GetBySpecializationAsync(string specialization)
+            => await _dbSet.Include(d => d.User)
+                .Where(d => d.IsApproved && d.Specialization.ToLower().Contains(specialization.ToLower()))
+                .ToListAsync();
+    }
+
+    // ─── Patient Repository ──────────────────────────────────────────────────────
+    public interface IPatientRepository : IRepository<Patient>
+    {
+        Task<Patient?> GetByUserIdAsync(int userId);
+        Task<Patient?> GetWithUserAsync(int patientId);
+    }
+
+    public class PatientRepository : Repository<Patient>, IPatientRepository
+    {
+        public PatientRepository(AppDbContext context) : base(context) { }
+
+        public async Task<Patient?> GetByUserIdAsync(int userId)
+            => await _dbSet.Include(p => p.User).FirstOrDefaultAsync(p => p.UserId == userId);
+
+        public async Task<Patient?> GetWithUserAsync(int patientId)
+            => await _dbSet.Include(p => p.User).FirstOrDefaultAsync(p => p.PatientId == patientId);
+    }
+
+
+    ----Done 
+    // ─── Appointment Repository ──────────────────────────────────────────────────
+    public interface IAppointmentRepository : IRepository<Appointment>
+    {
+        Task<IEnumerable<Appointment>> GetByPatientIdAsync(int patientId);
+        Task<IEnumerable<Appointment>> GetByDoctorIdAsync(int doctorId);
+        Task<bool> IsSlotBookedAsync(int doctorId, DateTime date, string timeSlot);
+        Task<IEnumerable<Appointment>> GetAllWithDetailsAsync();
+    }
+
+    public class AppointmentRepository : Repository<Appointment>, IAppointmentRepository
+    {
+        public AppointmentRepository(AppDbContext context) : base(context) { }
+
+        public async Task<IEnumerable<Appointment>> GetByPatientIdAsync(int patientId)
+            => await _dbSet
+                .Include(a => a.Doctor).ThenInclude(d => d!.User)
+                .Include(a => a.Patient).ThenInclude(p => p!.User)
+                .Where(a => a.PatientId == patientId)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+
+        public async Task<IEnumerable<Appointment>> GetByDoctorIdAsync(int doctorId)
+            => await _dbSet
+                .Include(a => a.Patient).ThenInclude(p => p!.User)
+                .Where(a => a.DoctorId == doctorId)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+
+        public async Task<bool> IsSlotBookedAsync(int doctorId, DateTime date, string timeSlot)
+            => await _dbSet.AnyAsync(a =>
+                a.DoctorId == doctorId &&
+                a.AppointmentDate.Date == date.Date &&
+                a.TimeSlot == timeSlot &&
+                a.Status != "Cancelled");
+
+        public async Task<IEnumerable<Appointment>> GetAllWithDetailsAsync()
+            => await _dbSet
+                .Include(a => a.Doctor).ThenInclude(d => d!.User)
+                .Include(a => a.Patient).ThenInclude(p => p!.User)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+    }
+
+    // ─── DoctorSchedule Repository ───────────────────────────────────────────────
+    public interface IScheduleRepository : IRepository<DoctorSchedule>
+    {
+        Task<IEnumerable<DoctorSchedule>> GetAvailableSlotsAsync(int doctorId, DateTime date);
+        Task<IEnumerable<DoctorSchedule>> GetByDoctorIdAsync(int doctorId);
+        Task<bool> SlotExistsAsync(int doctorId, DateTime date, string timeSlot);
+    }
+
+    public class ScheduleRepository : Repository<DoctorSchedule>, IScheduleRepository
+    {
+        public ScheduleRepository(AppDbContext context) : base(context) { }
+
+        public async Task<IEnumerable<DoctorSchedule>> GetAvailableSlotsAsync(int doctorId, DateTime date)
+            => await _dbSet
+                .Where(s => s.DoctorId == doctorId && s.AvailableDate.Date == date.Date && !s.IsBooked)
+                .ToListAsync();
+
+        public async Task<IEnumerable<DoctorSchedule>> GetByDoctorIdAsync(int doctorId)
+            => await _dbSet.Where(s => s.DoctorId == doctorId).OrderBy(s => s.AvailableDate).ToListAsync();
+
+        public async Task<bool> SlotExistsAsync(int doctorId, DateTime date, string timeSlot)
+            => await _dbSet.AnyAsync(s =>
+                s.DoctorId == doctorId &&
+                s.AvailableDate.Date == date.Date &&
+                s.TimeSlot == timeSlot);
+    }
+}

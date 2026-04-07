@@ -1,0 +1,14 @@
+D:\work\WebApiDemo\DAL\bin\Debug\net8.0\DAL.deps.json
+D:\work\WebApiDemo\DAL\bin\Debug\net8.0\DAL.runtimeconfig.json
+D:\work\WebApiDemo\DAL\bin\Debug\net8.0\DAL.dll
+D:\work\WebApiDemo\DAL\bin\Debug\net8.0\DAL.pdb
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.csproj.AssemblyReference.cache
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.AssemblyInfoInputs.cache
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.AssemblyInfo.cs
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.csproj.CoreCompileInputs.cache
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.dll
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\refint\DAL.dll
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.pdb
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\DAL.genruntimeconfig.cache
+D:\work\WebApiDemo\DAL\obj\Debug\net8.0\ref\DAL.dll

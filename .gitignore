@@ -1,0 +1,31 @@
+# ===== ASP.NET Core (Backend) =====
+Backend/WebApiDemo/bin/
+Backend/WebApiDemo/obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# ===== Angular (Frontend) =====
+Frontend/Hospital/node_modules/
+Frontend/Hospital/dist/
+Frontend/Hospital/.angular/
+Frontend/Hospital/.cache/
+
+# ===== IDE Files =====
+.vscode/
+.vs/
+*.swp
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+
+# ===== Environment Files =====
+.env
+.env.local
+
+# ===== Logs =====
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
